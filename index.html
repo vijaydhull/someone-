@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Just For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#ff5f6d,#ffc371);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Comic Sans MS', cursive;
+    overflow:hidden;
+}
+
+/* Floating hearts */
+.heart{
+    position:absolute;
+    bottom:-20px;
+    font-size:20px;
+    animation:float 6s linear infinite;
+    opacity:0.7;
+}
+@keyframes float{
+    0%{transform:translateY(0);opacity:0}
+    50%{opacity:1}
+    100%{transform:translateY(-120vh);opacity:0}
+}
+
+/* Main box */
+.main{
+    width:340px;
+    text-align:center;
+    position:relative;
+}
+
+/* Sticky notes */
+.sticky{
+    background:#fff9a6;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.25);
+    transform:rotate(-2deg);
+}
+
+.sticky h2{
+    margin-top:0;
+    color:#e91e63;
+}
+
+.sticky p{
+    font-size:16px;
+    line-height:1.5;
+}
+
+/* Buttons */
+.buttons{
+    margin-top:30px;
+    height:150px;
+    position:relative;
+}
+
+button{
+    padding:12px 28px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yes{
+    background:#4CAF50;
+    color:white;
+}
+#yes:hover{
+    transform:scale(1.1);
+}
+
+#no{
+    background:#f44336;
+    color:white;
+    position:absolute;
+    left:170px;
+    top:30px;
+}
+
+/* Messages */
+.result{
+    display:none;
+    margin-top:25px;
+    font-size:26px;
+    color:white;
+    animation:pop 0.6s ease;
+}
+
+.tryText{
+    color:white;
+    margin-top:10px;
+    font-size:14px;
+}
+
+@keyframes pop{
+    0%{transform:scale(0)}
+    100%{transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Hearts container -->
+<div id="hearts"></div>
+
+<div class="main">
+    <div class="sticky">
+        <h2>Hey ❤️</h2>
+        <p>
+            You are my favorite thought,<br>
+            my happiest place 🌸<br><br>
+            Will you be mine forever? 💍
+        </p>
+    </div>
+
+    <div class="buttons">
+        <button id="yes">YES 💖</button>
+        <button id="no">NO 🙈</button>
+    </div>
+
+    <div class="tryText" id="tryText">
+        Try clicking NO 😏
+    </div>
+
+    <div class="result" id="result">
+        YAYYYY!! 😍💞<br>
+        I Love You Forever ❤️✨
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const result = document.getElementById("result");
+const tryText = document.getElementById("tryText");
+let tries = 0;
+
+/* Move NO button (desktop + mobile) */
+function moveNo(){
+    const parent = document.querySelector(".buttons");
+    const maxX = parent.clientWidth - noBtn.clientWidth;
+    const maxY = parent.clientHeight - noBtn.clientHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    tries++;
+    if(tries > 4){
+        tryText.innerText = "Give up 😜 Just say YES 💖";
+    }
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+noBtn.addEventListener("touchmove", moveNo);
+
+/* YES button */
+yesBtn.addEventListener("click", ()=>{
+    result.style.display = "block";
+    tryText.style.display = "none";
+    createHearts();
+});
+
+/* Hearts animation */
+function createHearts(){
+    setInterval(()=>{
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.fontSize = (16 + Math.random()*20) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(()=>heart.remove(),6000);
+    },300);
+}
+</script>
+
+</body>
+</html>
